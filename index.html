@@ -33,7 +33,6 @@
       line-height: 1.6;
     }
 
-    /* Görünmez Gerçek Ses Oynatıcı Konteyneri (Video Göstermez, Sayfadan Atmaz) */
     #ytAudioEngine {
       position: fixed;
       width: 1px;
@@ -96,7 +95,6 @@
       }
     }
 
-    /* Giriş Ekranı */
     #lockScreen {
       min-height: 100vh;
       display: flex;
@@ -191,7 +189,6 @@
       color: #ff9ec2;
     }
 
-    /* Ana İçerik */
     #mainContent {
       display: none;
       max-width: 720px;
@@ -234,7 +231,6 @@
       margin-bottom: 22px;
     }
 
-    /* Canlı Zaman Sayacı */
     .counter-wrap {
       background: rgba(16, 5, 13, 0.78);
       border: 1px solid rgba(255, 158, 206, 0.28);
@@ -314,7 +310,6 @@
       line-height: 1.75;
     }
 
-    /* Fotoğraf Galerisi */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -322,13 +317,11 @@
     }
 
     .photo-item {
-      position: relative;
       background: rgba(17, 6, 14, 0.78);
       border: 1px solid rgba(255, 158, 206, 0.24);
       border-radius: 18px;
       overflow: hidden;
       text-align: center;
-      cursor: pointer;
     }
 
     .photo-item img {
@@ -344,7 +337,6 @@
       color: var(--pink-light);
     }
 
-    /* Şarkı Kayıtları (Doğrudan Sayfada Çalan) */
     .record-item {
       background: rgba(17, 6, 14, 0.8);
       border: 1px solid rgba(255, 158, 206, 0.24);
@@ -451,7 +443,6 @@
       box-shadow: 0 6px 18px rgba(255, 42, 122, 0.3);
     }
 
-    /* 10 Soru Bölümü */
     .q-item {
       background: rgba(17, 6, 14, 0.72);
       border: 1px solid rgba(255, 158, 206, 0.18);
@@ -513,7 +504,6 @@
       text-align: center;
     }
 
-    /* Final İltifat & Kabul Et / Reddet */
     .puzzle-row {
       display: flex;
       gap: 10px;
@@ -626,7 +616,6 @@
 
   <!-- 2. Ana İçerik -->
   <main id="mainContent">
-    <!-- Doğum Günü Kutlaması & Canlı Süre Sayacı -->
     <section class="hero-card">
       <div class="bday-chip">🎂 İyi Ki Doğdun Yavrum ❤️</div>
       <h2>Doğum Günün Kutlu Olsun Yağmur'um</h2>
@@ -661,8 +650,8 @@
     <!-- Uzun Anımız -->
     <section class="card">
       <h3 class="card-title">Seninle Başlayan En Güzel Hikayem</h3>
-      <p class="card-sub">Yeni yaşında kalbime kazınan satırlar...</p>
-      <div class="story-box">Yollarımız kesiştiği an her şey başka bir anlam kazandı güzelim. Seninle konuştuğumuz ilk günden beri sesin huzurum, gülüşün en büyük mutluluğum oldu. Bugün senin doğum günün ve dünyaya geldiğin güne binlerce kez şükrediyorum. Yanımda olduğun her saniye dünyam güzelleşiyor; iyi ki doğdun, iyi ki benim Yağmur'umsun yavrum.</div>
+      <p class="card-sub">Yeni yaşında kalbime kazınan anımız...</p>
+      <div class="story-box" id="longMemoryText">Yollarımız kesiştiği an her şey başka bir anlam kazandı güzelim. Seninle konuştuğumuz ilk günden beri sesin huzurum, gülüşün en büyük mutluluğum oldu. Bugün senin doğum günün ve dünyaya geldiğin güne binlerce kez şükrediyorum. Yanımda olduğun her saniye dünyam güzelleşiyor; iyi ki doğdun, iyi ki benim Yağmur'umsun yavrum.</div>
     </section>
 
     <div class="romantic-divider">
@@ -672,7 +661,7 @@
     <!-- Fotoğraflarımız -->
     <section class="card">
       <h3 class="card-title">Bizim Karelerimiz</h3>
-      <p class="card-sub">Her baktığımda içimi ısıtan özel anlarımız.</p>
+      <p class="card-sub">GitHub depona yüklediğin fotoğraflar burada görünür.</p>
       <div class="photo-grid">
         <div class="photo-item">
           <img
@@ -708,7 +697,6 @@
         Hiçbir yere yönlendirmeden doğrudan burada çalar; sadece tuşa dokunman yeterli.
       </p>
 
-      <!-- Üzgünken Dinlenen Kayıt -->
       <div class="record-item">
         <div class="record-top">
           <div class="record-info">
@@ -735,7 +723,6 @@
         </button>
       </div>
 
-      <!-- Birlikte Dinlediğimiz Kayıtlar -->
       <div class="record-item">
         <div class="record-top">
           <div class="record-info">
@@ -819,11 +806,11 @@
       "Dünyaya bin kere daha gelsem, her seferinde yine senin doğum gününü kutlar, yine seni severdim yavrum."
     </div>
 
-    <!-- 10 Soru Bölümü -->
+    <!-- 10 Soru Bölümü (E-posta Bildirimli) -->
     <section class="card">
       <h3 class="card-title">Sana 10 Küçük Sorum Var Güzelim</h3>
       <p class="card-sub">
-        Cevaplarını seçip gönderdiğinde doğrudan Fatih'in e-postasına düşecek.
+        Cevaplarını seçip gönderdiğinde <strong>toprakfatij39@gmail.com</strong> adresine düşer.
       </p>
 
       <form id="loveQuizForm" action="https://formsubmit.co/toprakfatij39@gmail.com" method="POST">
@@ -989,7 +976,6 @@
   </main>
 
   <script>
-    // YouTube IFrame Audio Engine (Video göstermeden doğrudan sayfa içinde ses çalar)
     let ytPlayer = null;
     let ytReady = false;
     let pendingVideoId = null;
@@ -1092,21 +1078,20 @@
       const lockError = document.getElementById("lockError");
       const heartsLayer = document.getElementById("heartsLayer");
 
-      // 7 Ocak 2026 00:00:00'dan itibaren canlı saniye sayacı
-      const startDate = new Date(2026, 0, 7, 0, 0, 0).getTime();
+      // 7 Ocak 2026 başlangıcından itibaren canlı geçen gün, saat, dakika, saniye
+      const startTimestamp = new Date(2026, 0, 7, 0, 0, 0).getTime();
       const cntDays = document.getElementById("cntDays");
       const cntHours = document.getElementById("cntHours");
       const cntMins = document.getElementById("cntMins");
       const cntSecs = document.getElementById("cntSecs");
 
       function updateLiveCounter() {
-        const now = Date.now();
-        const diff = Math.max(0, now - startDate);
-        const totalSeconds = Math.floor(diff / 1000);
-        const days = Math.floor(totalSeconds / 86400);
-        const hours = Math.floor((totalSeconds % 86400) / 3600);
-        const mins = Math.floor((totalSeconds % 3600) / 60);
-        const secs = totalSeconds % 60;
+        const diff = Math.max(0, Date.now() - startTimestamp);
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
 
         cntDays.textContent = days;
         cntHours.textContent = String(hours).padStart(2, "0");
@@ -1189,16 +1174,25 @@
         sendQuizBtn.textContent = "Gönderiliyor...";
         mailStatus.textContent = "";
 
+        const payload = {};
+        new FormData(loveQuizForm).forEach((val, key) => {
+          payload[key] = val;
+        });
+
         try {
-          const formData = new FormData(loveQuizForm);
           const response = await fetch("https://formsubmit.co/ajax/toprakfatij39@gmail.com", {
             method: "POST",
-            headers: { Accept: "application/json" },
-            body: formData
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify(payload)
           });
 
-          if (response.ok) {
-            mailStatus.textContent = "Cevapların Fatih'in e-postasına başarıyla ulaştı güzelim ❤️";
+          const data = await response.json();
+          if (response.ok && data.success !== "false") {
+            mailStatus.textContent =
+              "Cevapların gönderildi güzelim! İlk gönderimse toprakfatij39@gmail.com gelen kutusundaki onay bağlantısına basmayı unutma ❤️";
             sendQuizBtn.textContent = "Gönderildi 💖";
             spawnFloatingHearts(22);
           } else {
