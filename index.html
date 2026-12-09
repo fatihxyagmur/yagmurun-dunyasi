@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#160d20">
+
+<title>Fatih ❤️ Yağmur | Bizim Dünyamız</title>
+
+<style>
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
+
+html {
+
+  scroll-behavior: smooth;
+
+}
+
+body {
+
+  background: #100b17;
+
+  color: #fff;
+
+  font-family: 'Segoe UI', sans-serif;
+
+  overflow-x: hidden;
+
+}
+
+:root {
+
+  --pink: #ff659c;
+
+  --purple: #a66cff;
+
+  --glass: rgba(255,255,255,.07);
+
+}
+
+nav {
+
+  position: fixed;
+
+  top: 0;
+
+  width: 100%;
+
+  z-index: 10;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 20px 8%;
+
+  background: rgba(16,11,23,.85);
+
+  backdrop-filter: blur(15px);
+
+  border-bottom: 1px solid #ffffff15;
+
+}
+
+.logo {
+
+  font-size: 19px;
+
+  font-weight: bold;
+
+  color: var(--pink);
+
+}
+
+nav a {
+
+  color: white;
+
+  text-decoration: none;
+
+  margin-left: 18px;
+
+  font-size: 13px;
+
+}
+
+.hero {
+
+  min-height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 110px 20px 60px;
+
+  background:
+
+    radial-gradient(circle at 50% 40%, #78305d55, transparent 45%),
+
+    linear-gradient(145deg,#100b17,#21112c);
+
+}
+
+.heart {
+
+  font-size: 65px;
+
+  animation: beat 1.5s infinite;
+
+  filter: drop-shadow(0 0 20px #ff659c);
+
+}
+
+@keyframes beat {
+
+  0%,100% { transform: scale(1); }
+
+  50% { transform: scale(1.17); }
+
+}
+
+.hero h1 {
+
+  font-size: clamp(35px, 8vw, 65px);
+
+  margin: 25px 0 15px;
+
+  background: linear-gradient(90deg,#ff8bb5,#c19aff);
+
+  -webkit-background-clip: text;
+
+  color: transparent;
+
+}
+
+.hero p {
+
+  color: #d6c6dc;
+
+  font-size: 17px;
+
+  line-height: 1.8;
+
+  max-width: 550px;
+
+}
+
+.button {
+
+  display: inline-block;
+
+  margin-top: 30px;
+
+  padding: 15px 30px;
+
+  border-radius: 30px;
+
+  background: linear-gradient(90deg,#ff659c,#a66cff);
+
+  color: white;
+
+  border: none;
+
+  text-decoration: none;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 25px #ff659c44;
+
+  transition: .3s;
+
+}
+
+.button:hover {
+
+  transform: translateY(-4px);
+
+}
+
+section {
+
+  padding: 90px 8%;
+
+  text-align: center;
+
+}
+
+.section-title {
+
+  font-size: 34px;
+
+  margin-bottom: 15px;
+
+  color: #ff9bbb;
+
+}
+
+.subtitle {
+
+  color: #b9a9c1;
+
+  margin-bottom: 40px;
+
+}
+
+.card {
+
+  background: var(--glass);
+
+  border: 1px solid #ffffff17;
+
+  border-radius: 22px;
+
+  padding: 30px;
+
+  max-width: 750px;
+
+  margin: 20px auto;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 10px 35px #0003;
+
+}
+
+.card h3 {
+
+  color: #ff9bbb;
+
+  margin-bottom: 15px;
+
+  font-size: 23px;
+
+}
+
+.card p {
+
+  color: #ded2e3;
+
+  line-height: 1.9;
+
+}
+
+.grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+
+  gap: 20px;
+
+  max-width: 950px;
+
+  margin: auto;
+
+}
+
+.memory {
+
+  background: var(--glass);
+
+  padding: 30px 20px;
+
+  border-radius: 20px;
+
+  border: 1px solid #ffffff15;
+
+  transition: .3s;
+
+}
+
+.memory:hover {
+
+  transform: translateY(-7px);
+
+  border-color: var(--pink);
+
+}
+
+.memory .emoji {
+
+  font-size: 40px;
+
+  margin-bottom: 15px;
+
+}
+
+.memory h3 {
+
+  color: #ff9bbb;
+
+  margin-bottom: 10px;
+
+}
+
+.memory p {
+
+  color: #cbbbd2;
+
+  line-height: 1.7;
+
+  font-size: 14px;
+
+}
+
+.gallery {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+
+  gap: 18px;
+
+  max-width: 900px;
+
+  margin: auto;
+
+}
+
+.photo {
+
+  min-height: 230px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(135deg,#42213f,#291b3b);
+
+  border: 1px dashed #ff9bbb88;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  color: #e5c8df;
+
+  overflow: hidden;
+
+}
+
+.photo img {
+
+  width: 100%;
+
+  height: 230px;
+
+  object-fit: cover;
+
+}
+
+.photo span {
+
+  font-size: 35px;
+
+}
+
+.letter {
+
+  max-width: 700px;
+
+  margin: auto;
+
+  background: linear-gradient(145deg,#321b35,#201329);
+
+  padding: 35px;
+
+  border-radius: 25px;
+
+  border: 1px solid #ff659c55;
+
+}
+
+.letter p {
+
+  color: #f0dce9;
+
+  line-height: 2;
+
+  font-size: 16px;
+
+}
+
+.hidden-message {
+
+  display: none;
+
+  margin-top: 25px;
+
+  animation: appear .8s ease;
+
+}
+
+@keyframes appear {
+
+  from { opacity: 0; transform: translateY(15px); }
+
+  to { opacity: 1; transform: translateY(0); }
+
+}
+
+footer {
+
+  padding: 35px 15px;
+
+  text-align: center;
+
+  background: #0b0710;
+
+  color: #bba6c5;
+
+}
+
+footer span {
+
+  color: var(--pink);
+
+}
+
+.floating-heart {
+
+  position: fixed;
+
+  bottom: -30px;
+
+  pointer-events: none;
+
+  z-index: 20;
+
+  animation: floatUp 6s linear forwards;
+
+}
+
+@keyframes floatUp {
+
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+
+  15% { opacity: .8; }
+
+  100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
+
+}
+
+@media(max-width:600px) {
+
+  nav {
+
+    padding: 16px;
+
+  }
+
+  nav a {
+
+    margin-left: 8px;
+
+    font-size: 11px;
+
+  }
+
+  .logo {
+
+    font-size: 15px;
+
+  }
+
+  section {
+
+    padding: 75px 18px;
+
+  }
+
+  .card {
+
+    padding: 24px 18px;
+
+  }
+
+  .letter {
+
+    padding: 25px 18px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+  <div class="logo">Fatih ❤️ Yağmur</div>
+
+  <div>
+
+    <a href="#hikayemiz">Hikâyemiz</a>
+
+    <a href="#anilar">Anılar</a>
+
+    <a href="#mektup">Mektup</a>
+
+  </div>
+
+</nav>
+
+<header class="hero">
+
+  <div class="heart">❤️</div>
+
+  <h1>Fatih & Yağmur</h1>
+
+  <p>
+
+    İki ayrı insan, ortak bir hikâye...
+
+    Burası bizim küçük dünyamız.
+
+    Güzel anılarımızın ve birlikte kurduğumuz
+
+    hayallerin özel köşesi.
+
+  </p>
+
+  <a href="#hikayemiz" class="button">Dünyamıza Gir ❤️</a>
+
+</header>
+
+<section id="hikayemiz">
+
+  <h2 class="section-title">Bizim Hikâyemiz</h2>
+
+  <p class="subtitle">Her güzel hikâyenin kendine ait bir anlamı vardır.</p>
+
+  <div class="card">
+
+    <h3>Birlikte Daha Güzel ❤️</h3>
+
+    <p>
+
+      Bazen bir mesaj, bazen uzun bir sohbet,
+
+      bazen de birlikte geçirilen güzel bir oyun saati...
+
+      Küçük görünen anılar, zamanla en değerli
+
+      hatıralara dönüşür.
+
+    </p>
+
+  </div>
+
+</section>
+
+<section id="anilar">
+
+  <h2 class="section-title">Güzel Anılarımız</h2>
+
+  <p class="subtitle">Bize özel küçük mutluluklar.</p>
+
+  <div class="grid">
+
+    <div class="memory">
+
+      <div class="emoji">🎮</div>
+
+      <h3>PUBG Zamanları</h3>
+
+      <p>Birlikte oynadığımız oyunlar ve unutulmaz eğlenceli anlar.</p>
+
+    </div>
+
+    <div class="memory">
+
+      <div class="emoji">🎧</div>
+
+      <h3>Sesli Sohbetler</h3>
+
+      <p>Uzun konuşmalar, kahkahalar ve güzel sohbetler.</p>
+
+    </div>
+
+    <div class="memory">
+
+      <div class="emoji">💌</div>
+
+      <h3>Güzel Mesajlar</h3>
+
+      <p>Birbirimize gönderdiğimiz ve yüzümüzü güldüren mesajlar.</p>
+
+    </div>
+
+    <div class="memory">
+
+      <div class="emoji">🌙</div>
+
+      <h3>Hayallerimiz</h3>
+
+      <p>Birlikte kurduğumuz güzel gelecek hayalleri.</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="galeri">
+
+  <h2 class="section-title">Anı Galerimiz</h2>
+
+  <p class="subtitle">Buraya en sevdiğimiz fotoğraflar gelecek.</p>
+
+  <div class="gallery">
+
+    <div class="photo">
+
+      <span>📸</span>
+
+      İlk fotoğrafımız
+
+    </div>
+
+    <div class="photo">
+
+      <span>❤️</span>
+
+      En güzel anımız
+
+    </div>
+
+    <div class="photo">
+
+      <span>🎮</span>
+
+      PUBG anılarımız
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="mektup">
+
+  <h2 class="section-title">Sana Bir Mektubum Var</h2>
+
+  <p class="subtitle">Yağmur'a özel...</p>
+
+  <div class="letter">
+
+    <p>
+
+      Sevgili Yağmur,
+
+      <br><br>
+
+      Hayat bazen güzel, bazen zor olabilir.
+
+      Ama birlikte yaşadığımız güzel anıların
+
+      benim için ayrı bir yeri var.
+
+      <br><br>
+
+      Seninle gülmek, konuşmak, oyun oynamak
+
+      ve hayaller kurmak benim için çok değerli.
+
+      <br><br>
+
+      Bu küçük internet sitesi de sana
+
+      hazırladığım özel bir hatıra.
+
+      <br><br>
+
+      <strong>İyi ki hayatımdasın. ❤️</strong>
+
+    </p>
+
+    <button class="button" onclick="showLetter()">
+
+      Sana özel mesajı aç 💌
+
+    </button>
+
+    <div class="hidden-message" id="secret">
+
+      <h3 style="color:#ff9bbb;margin-bottom:15px">
+
+        Fatih'ten Yağmur'a ❤️
+
+      </h3>
+
+      <p>
+
+        Bu sayfanın her köşesinde bizim
+
+        hikâyemizden bir parça olacak.
+
+        Güzel günlerimizin çoğalması dileğiyle...
+
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+
+  <p>Fatih ❤️ Yağmur</p>
+
+  <p style="margin-top:10px">
+
+    Sevgiyle hazırlandı. <span>∞</span>
+
+  </p>
+
+</footer>
+
+<script>
+
+function showLetter() {
+
+  const message = document.getElementById("secret");
+
+  if (message.style.display === "block") {
+
+    message.style.display = "none";
+
+  } else {
+
+    message.style.display = "block";
+
+  }
+
+}
+
+// Uçuşan kalpler
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "floating-heart";
+
+  heart.textContent = ["❤️","💕","💗","💖"][
+
+    Math.floor(Math.random() * 4)
+
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+
+}
+
+setInterval(createHeart, 1000);
+
+</script>
+
+</body>
+
+</html>
