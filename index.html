@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yağmur'um &amp; Fatih — 7 Ocak</title>
+  <title>Doğum Günün Kutlu Olsun Yağmur'um 🎂❤️</title>
   <style>
     :root {
       --bg-deep: #130610;
@@ -15,7 +15,7 @@
       --gold-soft: #ffd6e8;
       --text: #fff5fa;
       --muted: #e2b8cd;
-      --border: rgba(255, 158, 206, 0.24);
+      --border: rgba(255, 158, 206, 0.25);
     }
 
     * {
@@ -26,11 +26,24 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #421033 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      background: radial-gradient(circle at top, #461036 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
       line-height: 1.6;
+    }
+
+    /* Görünmez Gerçek Ses Oynatıcı Konteyneri (Video Göstermez, Sayfadan Atmaz) */
+    #ytAudioEngine {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      bottom: 0;
+      right: 0;
+      opacity: 0.01;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
     }
 
     .hearts-layer {
@@ -83,6 +96,7 @@
       }
     }
 
+    /* Giriş Ekranı */
     #lockScreen {
       min-height: 100vh;
       display: flex;
@@ -123,7 +137,7 @@
     }
 
     .lock-heart {
-      font-size: 28px;
+      font-size: 30px;
       margin: 8px 0 12px;
     }
 
@@ -177,6 +191,7 @@
       color: #ff9ec2;
     }
 
+    /* Ana İçerik */
     #mainContent {
       display: none;
       max-width: 720px;
@@ -194,27 +209,69 @@
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
-    .date-chip {
+    .bday-chip {
       display: inline-block;
-      background: rgba(255, 92, 168, 0.18);
-      border: 1px solid rgba(255, 158, 206, 0.4);
+      background: linear-gradient(135deg, rgba(255, 92, 168, 0.28), rgba(255, 42, 122, 0.22));
+      border: 1px solid rgba(255, 158, 206, 0.45);
       color: var(--gold-soft);
-      padding: 6px 16px;
+      padding: 7px 18px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       margin-bottom: 14px;
     }
 
     .hero-card h2 {
-      font-size: 27px;
+      font-size: 28px;
       margin-bottom: 12px;
+      line-height: 1.25;
     }
 
     .hero-quote {
       color: var(--pink-light);
       font-style: italic;
       font-size: 15.5px;
+      margin-bottom: 22px;
+    }
+
+    /* Canlı Zaman Sayacı */
+    .counter-wrap {
+      background: rgba(16, 5, 13, 0.78);
+      border: 1px solid rgba(255, 158, 206, 0.28);
+      border-radius: 20px;
+      padding: 16px 14px;
+    }
+
+    .counter-title {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .counter-box {
+      background: rgba(255, 92, 168, 0.12);
+      border: 1px solid rgba(255, 158, 206, 0.22);
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+
+    .counter-num {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter-lbl {
+      font-size: 11.5px;
+      color: var(--pink-light);
     }
 
     .card {
@@ -257,6 +314,7 @@
       line-height: 1.75;
     }
 
+    /* Fotoğraf Galerisi */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -264,16 +322,18 @@
     }
 
     .photo-item {
-      background: rgba(17, 6, 14, 0.75);
-      border: 1px solid rgba(255, 158, 206, 0.2);
+      position: relative;
+      background: rgba(17, 6, 14, 0.78);
+      border: 1px solid rgba(255, 158, 206, 0.24);
       border-radius: 18px;
       overflow: hidden;
       text-align: center;
+      cursor: pointer;
     }
 
     .photo-item img {
       width: 100%;
-      height: 210px;
+      height: 220px;
       object-fit: cover;
       display: block;
     }
@@ -284,9 +344,10 @@
       color: var(--pink-light);
     }
 
+    /* Şarkı Kayıtları (Doğrudan Sayfada Çalan) */
     .record-item {
-      background: rgba(17, 6, 14, 0.78);
-      border: 1px solid rgba(255, 158, 206, 0.22);
+      background: rgba(17, 6, 14, 0.8);
+      border: 1px solid rgba(255, 158, 206, 0.24);
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
@@ -311,16 +372,25 @@
     }
 
     .disc-icon {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--pink), var(--rose));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 19px;
       flex-shrink: 0;
       box-shadow: 0 0 16px rgba(255, 92, 168, 0.45);
+    }
+
+    .disc-icon.spinning {
+      animation: spinDisc 4s linear infinite;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .record-title {
@@ -347,7 +417,6 @@
       height: 6px;
       border-radius: 999px;
       background: rgba(255, 158, 206, 0.28);
-      transition: height 0.25s ease;
     }
 
     .record-bars span:nth-child(odd) {
@@ -361,51 +430,28 @@
     }
 
     .record-bars.playing span {
-      animation: wavePulse 0.7s ease-in-out infinite alternate;
+      animation: wavePulse 0.65s ease-in-out infinite alternate;
     }
 
     @keyframes wavePulse {
-      from {
-        height: 6px;
-      }
-      to {
-        height: 22px;
-      }
-    }
-
-    .record-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      from { height: 6px; }
+      to { height: 22px; }
     }
 
     .btn-play-record {
-      flex: 1 1 150px;
-      padding: 11px 14px;
+      width: 100%;
+      padding: 12px 16px;
       border: none;
-      border-radius: 12px;
+      border-radius: 13px;
       background: linear-gradient(135deg, var(--pink), var(--rose));
       color: #fff;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 42, 122, 0.3);
     }
 
-    .record-open-btn {
-      flex: 1 1 130px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: rgba(255, 92, 168, 0.16);
-      border: 1px solid rgba(255, 158, 206, 0.35);
-      color: var(--gold-soft);
-      font-size: 13.5px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
+    /* 10 Soru Bölümü */
     .q-item {
       background: rgba(17, 6, 14, 0.72);
       border: 1px solid rgba(255, 158, 206, 0.18);
@@ -467,6 +513,7 @@
       text-align: center;
     }
 
+    /* Final İltifat & Kabul Et / Reddet */
     .puzzle-row {
       display: flex;
       gap: 10px;
@@ -553,6 +600,7 @@
   </style>
 </head>
 <body>
+  <div id="ytAudioEngine"><div id="ytPlayerHost"></div></div>
   <div class="hearts-layer" id="heartsLayer"></div>
 
   <!-- 1. Giriş Ekranı -->
@@ -560,8 +608,8 @@
     <div class="lock-card">
       <div class="pill-badge">Sadece İkimize Özel</div>
       <h1>Hoş Geldin<br />Yağmur'um, Yavrum</h1>
-      <div class="lock-heart">❤️</div>
-      <p>7 Ocak'ta başlayan hikayemizin kapısını açmak için aramızdaki özel şifreyi yaz güzelim...</p>
+      <div class="lock-heart">🎂❤️</div>
+      <p>Bugün senin en özel günün... Dünyamıza girmek için aramızdaki şifreyi yaz güzelim...</p>
       <input
         type="password"
         inputmode="numeric"
@@ -578,68 +626,96 @@
 
   <!-- 2. Ana İçerik -->
   <main id="mainContent">
+    <!-- Doğum Günü Kutlaması & Canlı Süre Sayacı -->
     <section class="hero-card">
-      <div class="date-chip">Tanışma Günümüz: 7 Ocak ❤️</div>
-      <h2>İyi Ki Benimlesin Yağmur'um</h2>
+      <div class="bday-chip">🎂 İyi Ki Doğdun Yavrum ❤️</div>
+      <h2>Doğum Günün Kutlu Olsun Yağmur'um</h2>
       <p class="hero-quote">
-        "7 Ocak'tan beri hayatımın en güzel mevsimi sensin yavrum. Kalbimin en güvenli yeri,
-        gözlerimin en sevdiği manzara hep senin yanında."
+        "İyi ki doğmuşsun, iyi ki hayatıma girmişsin güzelim. Yeni yaşın kalbin gibi tertemiz,
+        gülüşün gibi aydınlık ve hep benimle geçsin..."
       </p>
+
+      <div class="counter-wrap">
+        <div class="counter-title">Tanıştığımız günden bu yana seninle geçen her an:</div>
+        <div class="counter-grid">
+          <div class="counter-box">
+            <span class="counter-num" id="cntDays">0</span>
+            <span class="counter-lbl">Gün</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-num" id="cntHours">00</span>
+            <span class="counter-lbl">Saat</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-num" id="cntMins">00</span>
+            <span class="counter-lbl">Dakika</span>
+          </div>
+          <div class="counter-box">
+            <span class="counter-num" id="cntSecs">00</span>
+            <span class="counter-lbl">Saniye</span>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- Uzun Anımız -->
     <section class="card">
-      <h3 class="card-title">7 Ocak'tan Bugüne Bizim Hikayemiz</h3>
-      <p class="card-sub">Kalbime kazınan en güzel anımız...</p>
-      <div class="story-box">7 Ocak'ta yollarımız kesiştiği an her şey başka bir anlam kazandı güzelim. Seninle konuştuğumuz ilk günden beri sesin huzurum, gülüşün en büyük mutluluğum oldu. Yanımda olduğun her an dünyam güzelleşiyor; iyi ki varsın, iyi ki benim Yağmur'umsun yavrum.</div>
+      <h3 class="card-title">Seninle Başlayan En Güzel Hikayem</h3>
+      <p class="card-sub">Yeni yaşında kalbime kazınan satırlar...</p>
+      <div class="story-box">Yollarımız kesiştiği an her şey başka bir anlam kazandı güzelim. Seninle konuştuğumuz ilk günden beri sesin huzurum, gülüşün en büyük mutluluğum oldu. Bugün senin doğum günün ve dünyaya geldiğin güne binlerce kez şükrediyorum. Yanımda olduğun her saniye dünyam güzelleşiyor; iyi ki doğdun, iyi ki benim Yağmur'umsun yavrum.</div>
     </section>
 
     <div class="romantic-divider">
-      "Sen gülünce bütün yorgunluğum geçiyor; bir bakışın bile kalbime baharı getiriyor."
+      "Sen gülünce bütün yorgunluğum geçiyor; yeni yaşında da her gülüşünün sebebi ben olayım yavrum."
     </div>
 
-    <!-- Kod İçine Gömülü Fotoğraf Kartları -->
+    <!-- Fotoğraflarımız -->
     <section class="card">
       <h3 class="card-title">Bizim Karelerimiz</h3>
-      <p class="card-sub">7 Ocak'tan kalbime düşen özel anlar.</p>
+      <p class="card-sub">Her baktığımda içimi ısıtan özel anlarımız.</p>
       <div class="photo-grid">
         <div class="photo-item">
           <img
-            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%235a123a'/%3E%3Cstop offset='100%25' stop-color='%2323081a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23g1)'/%3E%3Ccircle cx='200' cy='125' r='54' fill='%23ff5ca8' opacity='0.22'/%3E%3Ctext x='200' y='138' text-anchor='middle' font-size='48'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3Ctext x='200' y='198' text-anchor='middle' fill='%23ffd6e8' font-family='sans-serif' font-size='22' font-weight='bold'%3E7 OCAK%3C/text%3E%3Ctext x='200' y='228' text-anchor='middle' fill='%23ff9ece' font-family='sans-serif' font-size='15'%3EYa%C4%9Fmur %26 Fatih%3C/text%3E%3C/svg%3E"
-            alt="7 Ocak Yağmur ve Fatih"
+            src="foto1.jpg"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Cdefs%3E%3ClinearGradient id=%22g1%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%235a123a%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%2323081a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22400%22 height=%22300%22 fill=%22url(%23g1)%22/%3E%3Ctext x=%22200%22 y=%22132%22 text-anchor=%22middle%22 font-size=%2252%22%3E%F0%9F%8E%82%3C/text%3E%3Ctext x=%22200%22 y=%22192%22 text-anchor=%22middle%22 fill=%22%23ffd6e8%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22%3E%C4%B0Y%C4%B0 K%C4%B0 DO%C4%9EDUN%3C/text%3E%3Ctext x=%22200%22 y=%22222%22 text-anchor=%22middle%22 fill=%22%23ff9ece%22 font-family=%22sans-serif%22 font-size=%2215%22%3EYa%C4%9Fmur%27um%3C/text%3E%3C/svg%3E';"
+            alt="Yağmur ve Fatih 1"
           />
-          <div class="photo-caption">7 Ocak — Hikayemizin başladığı gün ❤️</div>
+          <div class="photo-caption">İyi ki doğdun güzelim 🎂❤️</div>
         </div>
         <div class="photo-item">
           <img
-            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236c1646'/%3E%3Cstop offset='100%25' stop-color='%231e0717'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23g2)'/%3E%3Ccircle cx='200' cy='125' r='54' fill='%23ff9ece' opacity='0.2'/%3E%3Ctext x='200' y='138' text-anchor='middle' font-size='48'%3E%F0%9F%92%96%3C/text%3E%3Ctext x='200' y='198' text-anchor='middle' fill='%23ffd6e8' font-family='sans-serif' font-size='21' font-weight='bold'%3EYAVRUM%3C/text%3E%3Ctext x='200' y='228' text-anchor='middle' fill='%23ff9ece' font-family='sans-serif' font-size='15'%3EG%C3%BCl%C3%BC%C5%9F%C3%BCn Huzurum%3C/text%3E%3C/svg%3E"
-            alt="Gülüşün Huzurum"
+            src="foto2.jpg"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Cdefs%3E%3ClinearGradient id=%22g2%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%236c1646%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%231e0717%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22400%22 height=%22300%22 fill=%22url(%23g2)%22/%3E%3Ctext x=%22200%22 y=%22132%22 text-anchor=%22middle%22 font-size=%2252%22%3E%F0%9F%92%96%3C/text%3E%3Ctext x=%22200%22 y=%22192%22 text-anchor=%22middle%22 fill=%22%23ffd6e8%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22%3EG%C3%9CL%C3%9C%C5%9E%C3%9CN HUZURUM%3C/text%3E%3Ctext x=%22200%22 y=%22222%22 text-anchor=%22middle%22 fill=%22%23ff9ece%22 font-family=%22sans-serif%22 font-size=%2215%22%3EYavrum%3C/text%3E%3C/svg%3E';"
+            alt="Yağmur ve Fatih 2"
           />
           <div class="photo-caption">Gülüşüne kurban olduğum 💕</div>
         </div>
         <div class="photo-item">
           <img
-            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234b0e32'/%3E%3Cstop offset='100%25' stop-color='%2328091e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23g3)'/%3E%3Ccircle cx='200' cy='125' r='54' fill='%23ff2a7a' opacity='0.24'/%3E%3Ctext x='200' y='138' text-anchor='middle' font-size='48'%3E%F0%9F%92%95%3C/text%3E%3Ctext x='200' y='198' text-anchor='middle' fill='%23ffd6e8' font-family='sans-serif' font-size='21' font-weight='bold'%3ESONSUZA%3C/text%3E%3Ctext x='200' y='228' text-anchor='middle' fill='%23ff9ece' font-family='sans-serif' font-size='15'%3E%C4%B0yi Ki Vars%C4%B1n%3C/text%3E%3C/svg%3E"
-            alt="Sonsuza İyi Ki Varsın"
+            src="foto3.jpg"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22 viewBox=%220 0 400 300%22%3E%3Cdefs%3E%3ClinearGradient id=%22g3%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%234b0e32%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%2328091e%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22400%22 height=%22300%22 fill=%22url(%23g3)%22/%3E%3Ctext x=%22200%22 y=%22132%22 text-anchor=%22middle%22 font-size=%2252%22%3E%F0%9F%92%95%3C/text%3E%3Ctext x=%22200%22 y=%22192%22 text-anchor=%22middle%22 fill=%22%23ffd6e8%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22%3ESONSUZA DEK%3C/text%3E%3Ctext x=%22200%22 y=%22222%22 text-anchor=%22middle%22 fill=%22%23ff9ece%22 font-family=%22sans-serif%22 font-size=%2215%22%3EFatih %26 Ya%C4%9Fmur%3C/text%3E%3C/svg%3E';"
+            alt="Yağmur ve Fatih 3"
           />
-          <div class="photo-caption">İyi ki benimlesin güzelim 💖</div>
+          <div class="photo-caption">İyi ki benimlesin 💖</div>
         </div>
       </div>
     </section>
 
-    <!-- Şarkı Kayıtları (Ses Kaydı Oynatıcıları) -->
+    <!-- Doğrudan Sayfada Çalan Şarkı Kayıtları -->
     <section class="card">
       <h3 class="card-title">Şarkı Kayıtlarımız</h3>
       <p class="card-sub">
-        Kayıt Çal butonuna basınca ses kaydı doğrudan çalar; istersen yanındaki tuştan kaydı ayrıca da açabilirsin.
+        Hiçbir yere yönlendirmeden doğrudan burada çalar; sadece tuşa dokunman yeterli.
       </p>
 
+      <!-- Üzgünken Dinlenen Kayıt -->
       <div class="record-item">
         <div class="record-top">
           <div class="record-info">
-            <div class="disc-icon">🎧</div>
+            <div class="disc-icon" id="disc-closer">🎧</div>
             <div>
               <div class="record-title">nuages - closer (slowed down)</div>
-              <div class="record-meta">Şarkı Kaydı • Üzgünken Yanında</div>
+              <div class="record-meta" id="status-closer">Şarkı Kaydı • Üzgünken Yanında</div>
             </div>
           </div>
         </div>
@@ -648,23 +724,25 @@
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <div class="record-actions">
-          <button type="button" class="btn-play-record" data-track="closer" data-bars="bars-closer">
-            ▶ Kaydı Çal
-          </button>
-          <a class="record-open-btn" href="https://www.youtube.com/watch?v=ETkLGGxMEgU" target="_blank" rel="noopener noreferrer">
-            Kaydı Aç →
-          </a>
-        </div>
+        <button
+          type="button"
+          class="btn-play-record"
+          data-vid="ETkLGGxMEgU"
+          data-key="closer"
+          data-default-meta="Şarkı Kaydı • Üzgünken Yanında"
+        >
+          ▶ Kaydı Çal
+        </button>
       </div>
 
+      <!-- Birlikte Dinlediğimiz Kayıtlar -->
       <div class="record-item">
         <div class="record-top">
           <div class="record-info">
-            <div class="disc-icon">🎵</div>
+            <div class="disc-icon" id="disc-gamsiz">🎵</div>
             <div>
               <div class="record-title">Candan Erçetin - Gamsız Hayat</div>
-              <div class="record-meta">Şarkı Kaydı • Birlikte Dinlediğimiz</div>
+              <div class="record-meta" id="status-gamsiz">Şarkı Kaydı • Birlikte Dinlediğimiz</div>
             </div>
           </div>
         </div>
@@ -673,23 +751,24 @@
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <div class="record-actions">
-          <button type="button" class="btn-play-record" data-track="gamsiz" data-bars="bars-gamsiz">
-            ▶ Kaydı Çal
-          </button>
-          <a class="record-open-btn" href="https://www.youtube.com/watch?v=H450BoeBA8c" target="_blank" rel="noopener noreferrer">
-            Kaydı Aç →
-          </a>
-        </div>
+        <button
+          type="button"
+          class="btn-play-record"
+          data-vid="H450BoeBA8c"
+          data-key="gamsiz"
+          data-default-meta="Şarkı Kaydı • Birlikte Dinlediğimiz"
+        >
+          ▶ Kaydı Çal
+        </button>
       </div>
 
       <div class="record-item">
         <div class="record-top">
           <div class="record-info">
-            <div class="disc-icon">🎵</div>
+            <div class="disc-icon" id="disc-askin">🎵</div>
             <div>
               <div class="record-title">Simge - Aşkın Olayım</div>
-              <div class="record-meta">Şarkı Kaydı • Birlikte Dinlediğimiz</div>
+              <div class="record-meta" id="status-askin">Şarkı Kaydı • Birlikte Dinlediğimiz</div>
             </div>
           </div>
         </div>
@@ -698,23 +777,24 @@
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <div class="record-actions">
-          <button type="button" class="btn-play-record" data-track="askin" data-bars="bars-askin">
-            ▶ Kaydı Çal
-          </button>
-          <a class="record-open-btn" href="https://www.youtube.com/watch?v=VREnTCTeS4k" target="_blank" rel="noopener noreferrer">
-            Kaydı Aç →
-          </a>
-        </div>
+        <button
+          type="button"
+          class="btn-play-record"
+          data-vid="VREnTCTeS4k"
+          data-key="askin"
+          data-default-meta="Şarkı Kaydı • Birlikte Dinlediğimiz"
+        >
+          ▶ Kaydı Çal
+        </button>
       </div>
 
       <div class="record-item">
         <div class="record-top">
           <div class="record-info">
-            <div class="disc-icon">🎵</div>
+            <div class="disc-icon" id="disc-seni">🎵</div>
             <div>
               <div class="record-title">Çağla &amp; Doğu Swag - Seni Düşündüm</div>
-              <div class="record-meta">Şarkı Kaydı • Birlikte Dinlediğimiz</div>
+              <div class="record-meta" id="status-seni">Şarkı Kaydı • Birlikte Dinlediğimiz</div>
             </div>
           </div>
         </div>
@@ -723,19 +803,20 @@
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <div class="record-actions">
-          <button type="button" class="btn-play-record" data-track="seni" data-bars="bars-seni">
-            ▶ Kaydı Çal
-          </button>
-          <a class="record-open-btn" href="https://www.youtube.com/watch?v=3OGl69sY9Ys" target="_blank" rel="noopener noreferrer">
-            Kaydı Aç →
-          </a>
-        </div>
+        <button
+          type="button"
+          class="btn-play-record"
+          data-vid="3OGl69sY9Ys"
+          data-key="seni"
+          data-default-meta="Şarkı Kaydı • Birlikte Dinlediğimiz"
+        >
+          ▶ Kaydı Çal
+        </button>
       </div>
     </section>
 
     <div class="romantic-divider">
-      "Dünyaya bin kere daha gelsem, her seferinde yine 7 Ocak'ı bekler, yine seni severdim yavrum."
+      "Dünyaya bin kere daha gelsem, her seferinde yine senin doğum gününü kutlar, yine seni severdim yavrum."
     </div>
 
     <!-- 10 Soru Bölümü -->
@@ -746,7 +827,7 @@
       </p>
 
       <form id="loveQuizForm" action="https://formsubmit.co/toprakfatij39@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Yağmur'umun Cevapları Geldi ❤️" />
+        <input type="hidden" name="_subject" value="Yağmur'umun Doğum Günü Cevapları Geldi 🎂❤️" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
 
@@ -759,10 +840,10 @@
         </div>
 
         <div class="q-item">
-          <span class="q-label">2. 7 Ocak'ta tanıştığımız günü düşününce içinde ne uyanıyor?</span>
+          <span class="q-label">2. Tanıştığımız ilk günü düşününce içinde ne uyanıyor?</span>
           <div class="radio-group">
-            <label class="radio-pill"><input type="radio" name="2_7_Ocak_Hissi" value="En güzel heyecan" required /> En güzel heyecan</label>
-            <label class="radio-pill"><input type="radio" name="2_7_Ocak_Hissi" value="Tarifsiz bir huzur" /> Tarifsiz bir huzur</label>
+            <label class="radio-pill"><input type="radio" name="2_Ilk_Gun_Hissi" value="En güzel heyecan" required /> En güzel heyecan</label>
+            <label class="radio-pill"><input type="radio" name="2_Ilk_Gun_Hissi" value="Tarifsiz bir huzur" /> Tarifsiz bir huzur</label>
           </div>
         </div>
 
@@ -791,7 +872,7 @@
         </div>
 
         <div class="q-item">
-          <span class="q-label">6. Birlikte kuracağımız en güzel hayal sence hangisi?</span>
+          <span class="q-label">6. Yeni yaşında birlikte kuracağımız en güzel hayal hangisi?</span>
           <div class="radio-group">
             <label class="radio-pill"><input type="radio" name="6_En_Guzel_Hayal" value="Aynı evde uyanmak" required /> Aynı evde uyanmak</label>
             <label class="radio-pill"><input type="radio" name="6_En_Guzel_Hayal" value="El ele yaşlanmak" /> El ele yaşlanmak</label>
@@ -823,7 +904,7 @@
         </div>
 
         <div class="q-item">
-          <label class="q-label" for="q10Note">10. Fatih'e buradan küçük bir not bırakmak ister misin?</label>
+          <label class="q-label" for="q10Note">10. Doğum gününde Fatih'e küçük bir not bırakmak ister misin?</label>
           <input
             type="text"
             id="q10Note"
@@ -862,7 +943,7 @@
       <div id="approvalCard">
         <h4>Doğru bildin Yağmur'um! 💖</h4>
         <p>
-          Kalbimin en sevdiği kelimeyi bildin güzelim... Şimdi sana özel bir şarkı kaydı isteği var.
+          Kalbimin en sevdiği kelimeyi bildin güzelim... Şimdi sana doğum gününe özel bir şarkı kaydı isteği var.
           Bu şarkı kaydını kabul ediyor musun?
         </p>
 
@@ -879,10 +960,10 @@
           <div class="record-item" style="margin-top: 14px;">
             <div class="record-top">
               <div class="record-info">
-                <div class="disc-icon">💞</div>
+                <div class="disc-icon" id="disc-dondum">💞</div>
                 <div>
                   <div class="record-title">Bora Duran - Döndüm (Slowed Reverb)</div>
-                  <div class="record-meta">Onaylanan Özel Şarkı Kaydı</div>
+                  <div class="record-meta" id="status-dondum">Onaylanan Özel Şarkı Kaydı</div>
                 </div>
               </div>
             </div>
@@ -891,14 +972,16 @@
               <span></span><span></span><span></span><span></span><span></span><span></span>
               <span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
-            <div class="record-actions">
-              <button type="button" class="btn-play-record" data-track="dondum" data-bars="bars-dondum">
-                ▶ Kaydı Çal
-              </button>
-              <a class="record-open-btn" href="https://www.youtube.com/watch?v=pwJSsTDQlcI" target="_blank" rel="noopener noreferrer">
-                Kaydı Aç →
-              </a>
-            </div>
+            <button
+              type="button"
+              class="btn-play-record"
+              id="finalPlayBtn"
+              data-vid="pwJSsTDQlcI"
+              data-key="dondum"
+              data-default-meta="Onaylanan Özel Şarkı Kaydı"
+            >
+              ▶ Kaydı Çal
+            </button>
           </div>
         </div>
       </div>
@@ -906,6 +989,100 @@
   </main>
 
   <script>
+    // YouTube IFrame Audio Engine (Video göstermeden doğrudan sayfa içinde ses çalar)
+    let ytPlayer = null;
+    let ytReady = false;
+    let pendingVideoId = null;
+    let activeKey = null;
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player("ytPlayerHost", {
+        height: "1",
+        width: "1",
+        videoId: "ETkLGGxMEgU",
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: function () {
+            ytReady = true;
+            if (pendingVideoId) {
+              ytPlayer.loadVideoById(pendingVideoId);
+              ytPlayer.playVideo();
+              pendingVideoId = null;
+            }
+          },
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.ENDED) {
+              resetAllPlayersUI();
+              activeKey = null;
+            } else if (event.data === YT.PlayerState.PLAYING && activeKey) {
+              const statusEl = document.getElementById("status-" + activeKey);
+              if (statusEl) statusEl.textContent = "Şu an çalıyor... 🎶";
+            }
+          }
+        }
+      });
+    };
+
+    (function loadYTApi() {
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    })();
+
+    function resetAllPlayersUI() {
+      document.querySelectorAll(".btn-play-record").forEach((btn) => {
+        btn.textContent = "▶ Kaydı Çal";
+        const k = btn.getAttribute("data-key");
+        const defMeta = btn.getAttribute("data-default-meta");
+        const st = document.getElementById("status-" + k);
+        const bars = document.getElementById("bars-" + k);
+        const disc = document.getElementById("disc-" + k);
+        if (st && defMeta) st.textContent = defMeta;
+        if (bars) bars.classList.remove("playing");
+        if (disc) disc.classList.remove("spinning");
+      });
+    }
+
+    function toggleTrack(btn) {
+      const vid = btn.getAttribute("data-vid");
+      const key = btn.getAttribute("data-key");
+
+      if (activeKey === key) {
+        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+          ytPlayer.pauseVideo();
+        }
+        resetAllPlayersUI();
+        activeKey = null;
+        return;
+      }
+
+      resetAllPlayersUI();
+      activeKey = key;
+      btn.textContent = "⏸ Kaydı Durdur";
+
+      const statusEl = document.getElementById("status-" + key);
+      const barsEl = document.getElementById("bars-" + key);
+      const discEl = document.getElementById("disc-" + key);
+      if (statusEl) statusEl.textContent = "Yükleniyor ve çalıyor... 🎶";
+      if (barsEl) barsEl.classList.add("playing");
+      if (discEl) discEl.classList.add("spinning");
+
+      if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+        ytPlayer.loadVideoById(vid);
+        ytPlayer.playVideo();
+      } else {
+        pendingVideoId = vid;
+      }
+    }
+
     (function () {
       const CORRECT_PIN = "3131";
       const lockScreen = document.getElementById("lockScreen");
@@ -915,8 +1092,33 @@
       const lockError = document.getElementById("lockError");
       const heartsLayer = document.getElementById("heartsLayer");
 
+      // 7 Ocak 2026 00:00:00'dan itibaren canlı saniye sayacı
+      const startDate = new Date(2026, 0, 7, 0, 0, 0).getTime();
+      const cntDays = document.getElementById("cntDays");
+      const cntHours = document.getElementById("cntHours");
+      const cntMins = document.getElementById("cntMins");
+      const cntSecs = document.getElementById("cntSecs");
+
+      function updateLiveCounter() {
+        const now = Date.now();
+        const diff = Math.max(0, now - startDate);
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const mins = Math.floor((totalSeconds % 3600) / 60);
+        const secs = totalSeconds % 60;
+
+        cntDays.textContent = days;
+        cntHours.textContent = String(hours).padStart(2, "0");
+        cntMins.textContent = String(mins).padStart(2, "0");
+        cntSecs.textContent = String(secs).padStart(2, "0");
+      }
+
+      updateLiveCounter();
+      setInterval(updateLiveCounter, 1000);
+
       function spawnFloatingHearts(count) {
-        const icons = ["💗", "💖", "💕", "🩷", "💘"];
+        const icons = ["💗", "💖", "💕", "🩷", "🎂"];
         for (let i = 0; i < count; i++) {
           setTimeout(() => {
             const heart = document.createElement("span");
@@ -956,7 +1158,8 @@
           lockError.textContent = "";
           lockScreen.style.display = "none";
           mainContent.style.display = "block";
-          spawnFloatingHearts(20);
+          updateLiveCounter();
+          spawnFloatingHearts(22);
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
           lockError.textContent = "Bu şifre olmadı güzelim, 4 haneli özel şifremizi tekrar yaz.";
@@ -971,78 +1174,8 @@
         }
       });
 
-      // Tarayıcı İçi Şarkı Kaydı Sentezleyici (Harici Dosya Gerektirmez)
-      const melodies = {
-        closer: [261.63, 329.63, 392.0, 493.88, 392.0, 329.63],
-        gamsiz: [293.66, 369.99, 440.0, 369.99, 329.63, 293.66],
-        askin: [329.63, 392.0, 493.88, 587.33, 493.88, 392.0],
-        seni: [220.0, 261.63, 329.63, 392.0, 329.63, 261.63],
-        dondum: [246.94, 293.66, 369.99, 440.0, 369.99, 293.66]
-      };
-
-      let audioCtx = null;
-      let playTimer = null;
-      let activeBtn = null;
-
-      function stopCurrentRecord() {
-        if (playTimer) {
-          clearInterval(playTimer);
-          playTimer = null;
-        }
-        document.querySelectorAll(".record-bars").forEach((b) => b.classList.remove("playing"));
-        if (activeBtn) {
-          activeBtn.textContent = "▶ Kaydı Çal";
-          activeBtn = null;
-        }
-      }
-
-      function playTone(freq) {
-        try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.68);
-        } catch (err) {
-          // Sessiz geç
-        }
-      }
-
       document.querySelectorAll(".btn-play-record").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const isSame = activeBtn === btn;
-          stopCurrentRecord();
-          if (isSame) return;
-
-          const key = btn.getAttribute("data-track");
-          const barsId = btn.getAttribute("data-bars");
-          const notes = melodies[key] || melodies.closer;
-          const barsEl = document.getElementById(barsId);
-
-          activeBtn = btn;
-          btn.textContent = "⏸ Kaydı Durdur";
-          if (barsEl) barsEl.classList.add("playing");
-
-          let step = 0;
-          playTone(notes[0]);
-          playTimer = setInterval(() => {
-            step = (step + 1) % notes.length;
-            playTone(notes[step]);
-          }, 620);
-        });
+        btn.addEventListener("click", () => toggleTrack(btn));
       });
 
       // 10 Soruluk Formu E-postaya Gönderme
@@ -1087,6 +1220,7 @@
       const rejectSongBtn = document.getElementById("rejectSongBtn");
       const rejectNote = document.getElementById("rejectNote");
       const finalRecordBox = document.getElementById("finalRecordBox");
+      const finalPlayBtn = document.getElementById("finalPlayBtn");
 
       function verifyCompliment() {
         const answer = (complimentInput.value || "").trim().toLocaleLowerCase("tr-TR");
@@ -1113,6 +1247,9 @@
         finalRecordBox.style.display = "block";
         acceptSongBtn.textContent = "Kabul Edildi 💖";
         spawnFloatingHearts(28);
+        if (activeKey !== "dondum") {
+          toggleTrack(finalPlayBtn);
+        }
       });
 
       rejectSongBtn.addEventListener("click", () => {
