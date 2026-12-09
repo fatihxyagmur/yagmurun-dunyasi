@@ -33,6 +33,18 @@
       line-height: 1.6;
     }
 
+    #ytAudioEngine {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      bottom: 0;
+      right: 0;
+      opacity: 0.01;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
     .hearts-layer {
       position: fixed;
       inset: 0;
@@ -391,16 +403,17 @@
       to { height: 22px; }
     }
 
-    .adfree-audio {
+    .btn-play-record {
       width: 100%;
-      height: 40px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-    }
-
-    .record-note {
-      font-size: 12px;
-      color: var(--muted);
+      padding: 12px 16px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--pink), var(--rose));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 42, 122, 0.3);
     }
 
     .q-item {
@@ -550,6 +563,7 @@
   </style>
 </head>
 <body>
+  <div id="ytAudioEngine"><div id="ytPlayerHost"></div></div>
   <div class="hearts-layer" id="heartsLayer"></div>
 
   <!-- 1. Giriş Ekranı -->
@@ -623,11 +637,11 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
       "Sen gülünce bütün yorgunluğum geçiyor; yeni yaşında da her gülüşünün sebebi ben olayım yavrum."
     </div>
 
-    <!-- Ayrı Bölüm: Fatih Üzüldüğünde Dinlediği Şarkı (Reklamsız Ses Kaydı) -->
+    <!-- Ayrı Bölüm: Fatih Üzüldüğünde Dinlediği Şarkı -->
     <section class="card">
       <h3 class="card-title">Fatih Üzüldüğünde Dinlediği Şarkı</h3>
       <p class="card-sub">
-        Reklamsız ve yönlendirmesiz doğrudan sayfa içinden çalan ses kaydı.
+        İçim daraldığında ya da üzüldüğümde bana eşlik eden kayıt.
       </p>
 
       <div class="record-item">
@@ -645,18 +659,23 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <audio class="adfree-audio" controls preload="metadata" data-key="closer">
-          <source src="closer.mp3" type="audio/mpeg" />
-        </audio>
-        <div class="record-note" id="note-closer">Reklamsız ses oynatıcı • closer.mp3 dosyasıyla çalar</div>
+        <button
+          type="button"
+          class="btn-play-record"
+          data-vid="ETkLGGxMEgU"
+          data-key="closer"
+          data-default-meta="Fatih Üzüldüğünde Dinlediği Şarkı"
+        >
+          ▶ Kaydı Çal
+        </button>
       </div>
     </section>
 
-    <!-- Birlikte Dinlediğimiz Şarkı Kayıtları (Reklamsız Ses Kayıtları) -->
+    <!-- Birlikte Dinlediğimiz Şarkı Kayıtları -->
     <section class="card">
-      <h3 class="card-title">Birlikte Dinlediğimiz Şarkılar</h3>
+      <h3 class="card-title">Şarkı Kayıtlarımız</h3>
       <p class="card-sub">
-        Reklamsız, doğrudan şarkıyı söyleyen ses oynatıcılar.
+        Hiçbir yere yönlendirmeden doğrudan burada çalar; sadece tuşa dokunman yeterli.
       </p>
 
       <div class="record-item">
@@ -665,7 +684,7 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
             <div class="disc-icon" id="disc-gamsiz">🎵</div>
             <div>
               <div class="record-title">Candan Erçetin - Gamsız Hayat</div>
-              <div class="record-meta" id="status-gamsiz">Birlikte Dinlediğimiz Şarkı Kaydı</div>
+              <div class="record-meta" id="status-gamsiz">Şarkı Kaydı • Birlikte Dinlediğimiz</div>
             </div>
           </div>
         </div>
@@ -674,10 +693,15 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <audio class="adfree-audio" controls preload="metadata" data-key="gamsiz">
-          <source src="gamsiz-hayat.mp3" type="audio/mpeg" />
-        </audio>
-        <div class="record-note" id="note-gamsiz">Reklamsız ses oynatıcı • gamsiz-hayat.mp3 dosyasıyla çalar</div>
+        <button
+          type="button"
+          class="btn-play-record"
+          data-vid="H450BoeBA8c"
+          data-key="gamsiz"
+          data-default-meta="Şarkı Kaydı • Birlikte Dinlediğimiz"
+        >
+          ▶ Kaydı Çal
+        </button>
       </div>
 
       <div class="record-item">
@@ -686,7 +710,7 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
             <div class="disc-icon" id="disc-askin">🎵</div>
             <div>
               <div class="record-title">Simge - Aşkın Olayım</div>
-              <div class="record-meta" id="status-askin">Birlikte Dinlediğimiz Şarkı Kaydı</div>
+              <div class="record-meta" id="status-askin">Şarkı Kaydı • Birlikte Dinlediğimiz</div>
             </div>
           </div>
         </div>
@@ -695,10 +719,15 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <audio class="adfree-audio" controls preload="metadata" data-key="askin">
-          <source src="askin-olayim.mp3" type="audio/mpeg" />
-        </audio>
-        <div class="record-note" id="note-askin">Reklamsız ses oynatıcı • askin-olayim.mp3 dosyasıyla çalar</div>
+        <button
+          type="button"
+          class="btn-play-record"
+          data-vid="VREnTCTeS4k"
+          data-key="askin"
+          data-default-meta="Şarkı Kaydı • Birlikte Dinlediğimiz"
+        >
+          ▶ Kaydı Çal
+        </button>
       </div>
 
       <div class="record-item">
@@ -707,7 +736,7 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
             <div class="disc-icon" id="disc-seni">🎵</div>
             <div>
               <div class="record-title">Çağla &amp; Doğu Swag - Seni Düşündüm</div>
-              <div class="record-meta" id="status-seni">Birlikte Dinlediğimiz Şarkı Kaydı</div>
+              <div class="record-meta" id="status-seni">Şarkı Kaydı • Birlikte Dinlediğimiz</div>
             </div>
           </div>
         </div>
@@ -716,10 +745,15 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
           <span></span><span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <audio class="adfree-audio" controls preload="metadata" data-key="seni">
-          <source src="seni-dusundum.mp3" type="audio/mpeg" />
-        </audio>
-        <div class="record-note" id="note-seni">Reklamsız ses oynatıcı • seni-dusundum.mp3 dosyasıyla çalar</div>
+        <button
+          type="button"
+          class="btn-play-record"
+          data-vid="3OGl69sY9Ys"
+          data-key="seni"
+          data-default-meta="Şarkı Kaydı • Birlikte Dinlediğimiz"
+        >
+          ▶ Kaydı Çal
+        </button>
       </div>
     </section>
 
@@ -880,10 +914,16 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
               <span></span><span></span><span></span><span></span><span></span><span></span>
               <span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
-            <audio class="adfree-audio" id="finalAudio" controls preload="metadata" data-key="dondum">
-              <source src="dondum.mp3" type="audio/mpeg" />
-            </audio>
-            <div class="record-note" id="note-dondum">Reklamsız ses oynatıcı • dondum.mp3 dosyasıyla çalar</div>
+            <button
+              type="button"
+              class="btn-play-record"
+              id="finalPlayBtn"
+              data-vid="pwJSsTDQlcI"
+              data-key="dondum"
+              data-default-meta="Onaylanan Özel Şarkı Kaydı"
+            >
+              ▶ Kaydı Çal
+            </button>
           </div>
         </div>
       </div>
@@ -891,6 +931,99 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
   </main>
 
   <script>
+    let ytPlayer = null;
+    let ytReady = false;
+    let pendingVideoId = null;
+    let activeKey = null;
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player("ytPlayerHost", {
+        height: "1",
+        width: "1",
+        videoId: "ETkLGGxMEgU",
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: function () {
+            ytReady = true;
+            if (pendingVideoId) {
+              ytPlayer.loadVideoById(pendingVideoId);
+              ytPlayer.playVideo();
+              pendingVideoId = null;
+            }
+          },
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.ENDED) {
+              resetAllPlayersUI();
+              activeKey = null;
+            } else if (event.data === YT.PlayerState.PLAYING && activeKey) {
+              const statusEl = document.getElementById("status-" + activeKey);
+              if (statusEl) statusEl.textContent = "Şu an çalıyor... 🎶";
+            }
+          }
+        }
+      });
+    };
+
+    (function loadYTApi() {
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    })();
+
+    function resetAllPlayersUI() {
+      document.querySelectorAll(".btn-play-record").forEach((btn) => {
+        btn.textContent = "▶ Kaydı Çal";
+        const k = btn.getAttribute("data-key");
+        const defMeta = btn.getAttribute("data-default-meta");
+        const st = document.getElementById("status-" + k);
+        const bars = document.getElementById("bars-" + k);
+        const disc = document.getElementById("disc-" + k);
+        if (st && defMeta) st.textContent = defMeta;
+        if (bars) bars.classList.remove("playing");
+        if (disc) disc.classList.remove("spinning");
+      });
+    }
+
+    function toggleTrack(btn) {
+      const vid = btn.getAttribute("data-vid");
+      const key = btn.getAttribute("data-key");
+
+      if (activeKey === key) {
+        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+          ytPlayer.pauseVideo();
+        }
+        resetAllPlayersUI();
+        activeKey = null;
+        return;
+      }
+
+      resetAllPlayersUI();
+      activeKey = key;
+      btn.textContent = "⏸ Kaydı Durdur";
+
+      const statusEl = document.getElementById("status-" + key);
+      const barsEl = document.getElementById("bars-" + key);
+      const discEl = document.getElementById("disc-" + key);
+      if (statusEl) statusEl.textContent = "Yükleniyor ve çalıyor... 🎶";
+      if (barsEl) barsEl.classList.add("playing");
+      if (discEl) discEl.classList.add("spinning");
+
+      if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+        ytPlayer.loadVideoById(vid);
+        ytPlayer.playVideo();
+      } else {
+        pendingVideoId = vid;
+      }
+    }
+
     (function () {
       const CORRECT_PIN = "3131";
       const lockScreen = document.getElementById("lockScreen");
@@ -981,55 +1114,8 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
         }
       });
 
-      // Reklamsız Ses Oynatıcı Senkronizasyonu (Tek bir kayıt çalar, diğerleri durur)
-      const allAudios = Array.from(document.querySelectorAll(".adfree-audio"));
-
-      function setPlayerVisual(key, state) {
-        const bars = document.getElementById("bars-" + key);
-        const disc = document.getElementById("disc-" + key);
-        if (bars) {
-          bars.classList.toggle("playing", state === "playing");
-        }
-        if (disc) {
-          disc.classList.toggle("spinning", state === "playing");
-        }
-      }
-
-      allAudios.forEach((audioEl) => {
-        const key = audioEl.getAttribute("data-key");
-        const noteEl = document.getElementById("note-" + key);
-
-        audioEl.addEventListener("play", () => {
-          allAudios.forEach((other) => {
-            if (other !== audioEl && !other.paused) {
-              other.pause();
-            }
-          });
-          setPlayerVisual(key, "playing");
-          if (noteEl) noteEl.textContent = "Reklamsız çalıyor 🎶";
-        });
-
-        audioEl.addEventListener("pause", () => {
-          setPlayerVisual(key, "paused");
-          if (noteEl && !audioEl.ended) {
-            noteEl.textContent = "Duraklatıldı";
-          }
-        });
-
-        audioEl.addEventListener("ended", () => {
-          setPlayerVisual(key, "ended");
-          if (noteEl) noteEl.textContent = "Kayıt tamamlandı ❤️";
-        });
-
-        audioEl.addEventListener("error", () => {
-          setPlayerVisual(key, "error");
-          const srcEl = audioEl.querySelector("source");
-          const fileName = srcEl ? srcEl.getAttribute("src") : "ses dosyası";
-          if (noteEl) {
-            noteEl.textContent =
-              "Ses kaydını çalmak için " + fileName + " dosyasını sayfa klasörüne yükle";
-          }
-        });
+      document.querySelectorAll(".btn-play-record").forEach((btn) => {
+        btn.addEventListener("click", () => toggleTrack(btn));
       });
 
       const loveQuizForm = document.getElementById("loveQuizForm");
@@ -1081,7 +1167,7 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
       const rejectSongBtn = document.getElementById("rejectSongBtn");
       const rejectNote = document.getElementById("rejectNote");
       const finalRecordBox = document.getElementById("finalRecordBox");
-      const finalAudio = document.getElementById("finalAudio");
+      const finalPlayBtn = document.getElementById("finalPlayBtn");
 
       function verifyCompliment() {
         const answer = (complimentInput.value || "").trim().toLocaleLowerCase("tr-TR");
@@ -1108,8 +1194,8 @@ Sonra güldük, eğlendik ve güzel zaman geçirdik. Bir gün benden hoşlandı�
         finalRecordBox.style.display = "block";
         acceptSongBtn.textContent = "Kabul Edildi 💖";
         spawnFloatingHearts(28);
-        if (finalAudio) {
-          finalAudio.play().catch(() => {});
+        if (activeKey !== "dondum") {
+          toggleTrack(finalPlayBtn);
         }
       });
 
